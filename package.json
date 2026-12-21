@@ -1,0 +1,19 @@
+{
+  "name": "watchlab",
+  "version": "3.0.0",
+  "description": "동시 시청 + 채팅 + 웹캠 표정 수집 실험 도구",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

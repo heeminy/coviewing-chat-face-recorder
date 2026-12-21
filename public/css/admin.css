@@ -1,0 +1,119 @@
+/* 진행자 대시보드 전용 스타일 */
+
+.panel {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.panel-head > div { display: flex; flex-direction: column; }
+.panel-label { font-size: 12px; color: var(--muted); }
+.panel-head strong { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 800px) { .controls { grid-template-columns: 1fr; } }
+
+.control-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.control-group h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn-row + .btn-row { margin-top: 8px; }
+.btn-row input { flex: 1; min-width: 200px; }
+button.danger { border-color: var(--alert); color: #e7a9a3; }
+
+/* ── 참가자 표 ──────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.roster {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.roster th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.roster td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #2f363e;
+  font-variant-numeric: tabular-nums;
+}
+.roster tr:last-child td { border-bottom: none; }
+.roster tr.offline td { color: #6b747d; }
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+.pill.ok    { color: var(--ok);    border-color: rgba(95,179,161,.4); }
+.pill.warn  { color: var(--warn);  border-color: rgba(217,164,65,.4); }
+.pill.bad   { color: var(--alert); border-color: rgba(196,100,92,.4); }
+.pill.idle  { color: var(--muted); border-color: var(--line); }
+
+.flag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--warn);
+  margin-right: 4px;
+}
+
+.chat-monitor {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.chat-monitor h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.chat-monitor .chat-list { height: 220px; }
+
+.roster .sub { color: var(--muted); font-size: 12px; }
+.roster .warn-text { color: var(--warn); }
+/* 얼굴 미검출 행 강조 */
+.roster tr.alert-row td { background: rgba(196, 100, 92, .12); }

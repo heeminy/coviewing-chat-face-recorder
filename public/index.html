@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>함께 보기</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- 입장 화면 -->
+<section id="gate" class="gate">
+  <div class="gate-card">
+    <h1>함께 보기</h1>
+    <p class="gate-lead">
+      배부받은 참가자 ID를 입력해 주세요.
+      입장하면 카메라 사용 권한을 묻습니다. 허용해 주셔야 실험이 진행됩니다.
+    </p>
+    <form id="gateForm" class="gate-form">
+      <input id="gateInput" type="text" placeholder="예: P01" autocomplete="off" spellcheck="false">
+      <button type="submit">입장</button>
+    </form>
+    <p id="gateError" class="gate-error" role="alert"></p>
+  </div>
+</section>
+
+<!-- 실험 화면 -->
+<main id="stage" class="stage" hidden>
+
+  <div class="viewer">
+    <p id="notice" class="notice" hidden></p>
+
+    <div class="screen">
+      <video id="video" playsinline preload="auto"></video>
+
+      <div id="overlay" class="overlay" hidden>
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button" hidden></button>
+        <p id="overlayCount" class="overlay-count"></p>
+        <!-- 주의사항: 시청 전 안내 화면에서만 보입니다 (재생 중 화면 공간 확보) -->
+        <ul id="cautions" class="cautions" hidden></ul>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="side-head">
+      <span class="dot" id="connDot" data-state="ok" title="서버 연결됨"></span>
+      <span class="side-id">참가자 <strong id="myId"></strong></span>
+      <button id="camToggle" type="button" class="cam-btn">캠 확인</button>
+    </div>
+
+    <!--
+      기본은 숨김(is-hidden). 숨김 상태에서도 요소는 화면에 남아 있어야
+      브라우저가 영상 디코딩을 멈추지 않고 프레임 수집이 계속됩니다.
+      (display:none 을 쓰면 수집이 끊길 수 있음)
+    -->
+    <div class="cam is-hidden" id="camState" data-state="ok">
+      <video id="preview" muted playsinline></video>
+      <span class="cam-label">내 카메라</span>
+    </div>
+    <p id="camWarn" class="cam-warn" role="status" hidden></p>
+    <p id="fsWarn" class="cam-warn fs-warn" role="status" hidden>
+      전체화면이 해제되었습니다.
+      <button id="fsBtn" type="button" class="fs-btn">전체화면으로 보기</button>
+    </p>
+
+    <div id="chatList" class="chat-list"></div>
+
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="반응을 남겨 보세요" autocomplete="off" maxlength="500">
+      <button type="submit">보내기</button>
+    </form>
+  </aside>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
